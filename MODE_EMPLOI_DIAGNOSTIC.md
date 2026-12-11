@@ -26,23 +26,16 @@ Pipeline complet : de l'invitation initiale jusqu'au suivi client.
 
 ## Étape 1 — Envoyer l'invitation au prospect
 
-**App Dock :** `Envoyer Invitation` (pastille bleue — dossier Prospect 2,0)
+**App Dock :** `Envoyer Invitation` (dossier Prospect 2,0 Apps) — ouvre **Prospect Suite en ligne** :
+https://prospect-suite-production.up.railway.app/envoyer-invitation (fonctionne Mac éteint et depuis l'iPhone).
 
-**Ou en ligne de commande :**
-```bash
-python3 ~/Documents/prospect2/send_invitation_app.py
-```
+**Écran :** choisir le modèle (A, B, C ou D), entrer l'entreprise, le prénom et le courriel,
+puis **« M'envoyer un test d'abord »** (part à benoitsolarium@gmail.com seulement) ou **« Envoyer »**.
+L'invitation PDF personnalisée est jointe toute seule ; le courriel contient le bouton du diagnostic.
+Pour B et D (premier contact), la case de la loi anti-pourriel est obligatoire.
 
-L'app ouvre automatiquement `http://127.0.0.1:5959` dans le navigateur.
-
-**Formulaire :**
-- Nom du prospect
-- Adresse courriel
-
-**Clic → Envoyer l'invitation**
-
-L'email envoyé contient le lien vers le Google Forms de diagnostic.
-Chaque envoi est loggué dans `~/Documents/prospect2/prospects.csv`.
+Chaque envoi est noté dans l'historique de l'écran (qui, modèle, date).
+L'ancienne app locale (`send_invitation_app.py`, port 5959) a été retirée le 11 décembre 2026.
 
 ---
 
@@ -214,8 +207,7 @@ Prospect 2.0
 ## Référence rapide — Commandes
 
 ```bash
-# Envoyer une invitation
-python3 ~/Documents/prospect2/send_invitation_app.py
+# Envoyer une invitation : en ligne, https://prospect-suite-production.up.railway.app/envoyer-invitation
 
 # Générer un rapport — double-clic sur :
 # ~/Desktop/Prospect 2,0/Générer Rapport Diagnostic.command
@@ -247,7 +239,7 @@ open ~/Documents/prospect2/rapport_diagnostic_TEST.pdf
 
 | Fichier | Rôle |
 |---------|------|
-| `send_invitation_app.py` | Flask app — envoi invitation par courriel |
+| `send_invitation_app.py` | RETIRÉE le 11 déc. 2026 — remplacée par « Envoyer invitation » dans Prospect Suite |
 | `generer_rapport_auto.py` | Pipeline complet : Forms → scores → Claude → PDF |
 | `envoyer_rapport.py` | Envoi automatisé du rapport PDF au client via SMTP |
 | `~/Desktop/Prospect 2,0/Générer Rapport Diagnostic.command` | Raccourci double-clic — lance generer_rapport_auto.py dans Terminal |

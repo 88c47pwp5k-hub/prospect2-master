@@ -247,14 +247,14 @@ git push origin main   # Railway redéploie automatiquement (~2 min)
 
 **Mode d'emploi complet (7 étapes) :** `~/Documents/prospect2/MODE_EMPLOI_DIAGNOSTIC.md`
 
-### send_invitation_app.py — Envoyer Invitation
-- **Converti de Tkinter vers Flask** (port 5959) — ouvre automatiquement dans le navigateur au lancement
-- App Dock : `~/Desktop/"Prospect 2,0"/"SOLICITATION — Clients futurs"/"Envoyer Invitation.app"`
-- Launcher : `python3 ~/Documents/prospect2/send_invitation_app.py`
+### Envoyer Invitation — EN LIGNE depuis le 11 décembre 2026
+- App Dock : `~/Desktop/Dossiers/Prospect 2,0/Prospect 2,0 Apps/Envoyer Invitation.app` (verrou uchg) — ouvre Safari sur https://prospect-suite-production.up.railway.app/envoyer-invitation
+- Quatre modèles (A, B, C, D), test à benoitsolarium@gmail.com seulement, historique dans Prospect Suite
+- L'ancienne app locale `send_invitation_app.py` (Flask, port 5959) est RETIRÉE ; copies dans `Dossiers/Prospect 2,0/Archives — apps locales retirées/`
 - Logue chaque envoi dans `prospects.csv`
 
 ### generer_rapport_auto.py — Rapport automatique
-- Lit les réponses du Google Forms ID `1cMJLbieugSF8QbpS9TU8Tl47kranoYoQarQBeR8w91Y`
+- Lit les réponses du Google Forms ID `1vHAjeq5a5igtV4SwSIO-eZr8dJF3LAo64w0eYGLXsCs` (FORM_ID de generer_rapport_auto.py, vérifié le 11 déc. 2026)
 - Calcule 6 scores /20 (Organisation, Outils, Ventes, Finances, Équipe, Vision)
 - Règle de score : échelle → `(val−low)/(high−low)×20` ; choix multiple → première option = 20/20
 - Appelle `rapport_diagnostic_2026-07-01.py` pour générer le PDF final
