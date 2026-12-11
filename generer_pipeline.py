@@ -267,6 +267,11 @@ function badgeStatut(s) {
   if (v.includes('envoy'))    return `<span class="badge badge-envoyé">Envoyé</span>`;
   return `<span class="badge badge-autre">${s||'—'}</span>`;
 }
+// Échappe le texte avant de l'insérer dans la page (une apostrophe ou un « < »
+// dans un nom ou un courriel cassait les boutons — audit du 11 déc. 2026).
+function esc(v) {
+  return String(v==null?'':v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
 function check(v) {
   return (v||'').toLowerCase()==='oui'
     ? '<span class="check-yes">✓</span>'
@@ -274,7 +279,8 @@ function check(v) {
 }
 function updateStats() {
   document.getElementById('s-total').textContent     = rows.length;
-  document.getElementById('s-ouverts').textContent   = rows.filter(r=>(r.ouvert||'').toLowerCase()==='oui').length;
+  // « ouvert » porte une DATE (action Ouvert) ou « oui » (Converti) : toute valeur compte (audit 11 déc. 2026).
+  document.getElementById('s-ouverts').textContent   = rows.filter(r=>(r.ouvert||'').trim()!=='').length;
   document.getElementById('s-rapports').textContent  = rows.filter(r=>(r.statut||'').toLowerCase().includes('rapport')).length;
   document.getElementById('s-convertis').textContent = rows.filter(r=>(r.statut||'').toLowerCase().includes('converti')).length;
 }
@@ -336,24 +342,24 @@ function render() {
 
   tbody.innerHTML = data.map(r => `
     <tr>
-      <td class="nom">${r.nom}${r.entreprise ? `<div class="entreprise-sous">${r.entreprise}</div>` : ''}</td>
-      <td class="courriel">${r.courriel}</td>
-      <td class="date">${r.date_inv||'—'}</td>
-      <td class="date">${r.ouvert||'—'}</td>
+      <td class="nom">${esc(r.nom)}${r.entreprise ? `<div class="entreprise-sous">${esc(r.entreprise)}</div>` : ''}</td>
+      <td class="courriel">${esc(r.courriel)}</td>
+      <td class="date">${esc(r.date_inv||'—')}</td>
+      <td class="date">${esc(r.ouvert||'—')}</td>
       <td>${r.date_rap ? '<span class="check-yes">✓</span>' : '<span class="check-no">—</span>'}</td>
-      <td class="date">${r.date_rap||'—'}</td>
+      <td class="date">${esc(r.date_rap||'—')}</td>
       <td>${badgeStatut(r.statut)}</td>
       <td>
         <div class="actions">
           <button class="btn-action btn-ouvert"
             ${btnDisabled(r.statut,'ouvert') ? 'disabled' : ''}
-            onclick="updateStatut('${r.courriel}','ouvert',this)">Ouvert</button>
+            data-c="${esc(r.courriel)}" onclick="updateStatut(this.dataset.c,'ouvert',this)">Ouvert</button>
           <button class="btn-action btn-rapport"
             ${btnDisabled(r.statut,'rapport') ? 'disabled' : ''}
-            onclick="updateStatut('${r.courriel}','rapport',this)">Rapport envoyé</button>
+            data-c="${esc(r.courriel)}" onclick="updateStatut(this.dataset.c,'rapport',this)">Rapport envoyé</button>
           <button class="btn-action btn-converti"
             ${btnDisabled(r.statut,'converti') ? 'disabled' : ''}
-            onclick="updateStatut('${r.courriel}','converti',this)">Converti</button>
+            data-c="${esc(r.courriel)}" onclick="updateStatut(this.dataset.c,'converti',this)">Converti</button>
           <div class="spinner"></div>
         </div>
       </td>
