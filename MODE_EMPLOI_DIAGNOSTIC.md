@@ -2,6 +2,9 @@
 
 Pipeline complet : de l'invitation initiale jusqu'au suivi client.
 
+> Guide pour Benoit, en langage clair et toujours à jour : menu **Guide** de Prospect Suite
+> (https://prospect-suite-production.up.railway.app/guide). Ce fichier-ci est le mode d'emploi technique. Mis à jour le 11 décembre 2026.
+
 ---
 
 ## Vue d'ensemble
@@ -60,7 +63,7 @@ python3 ~/Documents/prospect2/generer_rapport_auto.py
 
 Le script :
 1. Se connecte au Google Forms (OAuth2 via `token_forms.pickle`)
-2. Charge la structure du formulaire (6 sections, questions scorables)
+2. Charge la structure du formulaire (42 questions en 6 sections : organisation, outils, ventes, finances, équipe, vision)
 3. Liste tous les répondants disponibles
 4. Vous demande de choisir le client à traiter (ou sélection auto si un seul)
 
