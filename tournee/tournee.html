@@ -530,12 +530,63 @@ async function loadConfigJson() {
 /* ═══════════════════════════════════════════════════════════
    MAP
 ═══════════════════════════════════════════════════════════ */
+// FOND DE CARTE — OSM d'abord, Esri en secours.
+// MESURÉ le 3 décembre 2026 : OpenStreetMap répond HTTP 200 mais renvoie une
+// IMAGE « 403 Access blocked » dès qu'aucun référent n'est envoyé — en-tête
+// « x-blocked: No referer sent. Access denied. ». Une page file:// n'en envoie
+// jamais. L'image de blocage est identique à l'octet près partout : 6 725 o,
+// sha-256 109722facb0459991ce2c9983b3ae40232e84be7273aaa454071b50049e3d88b.
+const TUILE_BLOQUEE_OCTETS = 6725;
+const TUILE_BLOQUEE_SHA256 = '109722facb0459991ce2c9983b3ae40232e84be7273aaa454071b50049e3d88b';
+const TUILE_SONDE = 'https://a.tile.openstreetmap.org/12/1220/1466.png';
+
+let fondOSM = null, fondEsri = null, fondActuel = null;
+
 function initMap() {
   map = L.map('map').setView([45.7, -73.7], 9);
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+
+  fondOSM = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
     attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
     maxZoom: 19
-  }).addTo(map);
+  });
+  fondEsri = L.tileLayer(
+    'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+    attribution: 'Fond de carte © <a href="https://www.esri.com/">Esri</a>, HERE, Garmin, © OpenStreetMap contributors',
+    maxZoom: 19
+  });
+
+  const enFichierLocal = location.protocol === 'file:';
+  fondActuel = enFichierLocal ? fondEsri : fondOSM;
+  fondActuel.addTo(map);
+
+  L.control.layers({ 'Esri': fondEsri, 'OpenStreetMap': fondOSM }, null,
+                   { position: 'topright', collapsed: true }).addTo(map);
+
+  if (!enFichierLocal) sonderFondOSM();
+}
+
+async function empreinteSha256(buffer) {
+  if (!(window.crypto && window.crypto.subtle)) return null;
+  try {
+    const h = await crypto.subtle.digest('SHA-256', buffer);
+    return Array.from(new Uint8Array(h)).map(b => b.toString(16).padStart(2, '0')).join('');
+  } catch (e) { return null; }
+}
+
+async function sonderFondOSM() {
+  let buffer;
+  try {
+    const resp = await fetch(TUILE_SONDE, { cache: 'no-store' });
+    if (!resp.ok) return;
+    buffer = await resp.arrayBuffer();
+  } catch (e) { return; }
+  if (buffer.byteLength !== TUILE_BLOQUEE_OCTETS) return;
+  const emp = await empreinteSha256(buffer);
+  if (emp !== null && emp !== TUILE_BLOQUEE_SHA256) return;
+  if (fondActuel === fondEsri) return;
+  map.removeLayer(fondOSM);
+  fondEsri.addTo(map);
+  fondActuel = fondEsri;
 }
 
 function pinIcon(label, color) {

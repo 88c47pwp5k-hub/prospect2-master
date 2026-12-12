@@ -136,8 +136,50 @@
       <div class="subtitle">Documentation complète du projet</div>
     </div>
   </div>
-  <div class="date-badge">Mis à jour le <strong>6 octobre 2026</strong></div>
+  <div class="date-badge">Mis à jour le <strong>11 décembre 2026</strong></div>
 </header>
+
+<!-- MISES À JOUR 11 DÉCEMBRE 2026 — PROSPECT SUITE -->
+<div class="section">
+  <div class="section-title">Mises à jour — 11 décembre 2026 — Prospect Suite : guides en ligne · Envoyer invitation · Factures · Catalogue et prix · accompagnement à l'année</div>
+  <div class="card">
+    <table>
+      <thead><tr><th>Fichier / Fonctionnalité</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="name">Guides — page « Guide » de Prospect Suite</td>
+          <td><span class="tag tag-python">Documentation</span></td>
+          <td class="role">Le guide d'utilisation et le processus de vente sont maintenant <b>en ligne</b>, dans le menu « Guide » de Prospect Suite (<a href="https://prospect-suite-production.up.railway.app/guide">https://prospect-suite-production.up.railway.app/guide</a>), lisibles sur l'iPhone. Les prix y sont lus dans le Catalogue : ils sont toujours à jour. <code>guide_processus_vente.html</code> en est une copie du 11 déc. 2026 (<code>b2a08ac</code>).</td>
+        </tr>
+        <tr>
+          <td class="name">Prospect Suite — Envoyer invitation</td>
+          <td><span class="tag tag-python">Fonctionnalité</span></td>
+          <td class="role">Modèles A, B, C, D en ligne, test d'abord, case anti-pourriel pour B et D, historique des envois. L'ancienne app locale (port 5959) est retirée (<code>658bebf</code>, <code>8bbff4c</code>).</td>
+        </tr>
+        <tr>
+          <td class="name">Prospect Suite — onglet Factures</td>
+          <td><span class="tag tag-python">Fonctionnalité</span></td>
+          <td class="role">Suite DP, payables à réception (« En retard » dès le lendemain), « Marquer payée » pour la facture entière, revenu reconnu à l'encaissement, « À venir ». Le Mac pousse le registre toutes les 10 min (automate <code>com.solariumpro.synchro-factures-p2</code>) (<code>7bbb42d</code>).</td>
+        </tr>
+        <tr>
+          <td class="name">Prospect Suite — Catalogue et prix</td>
+          <td><span class="tag tag-python">Fonctionnalité</span></td>
+          <td class="role">Prix décidés le 11 déc. : 797 / 1 497 / 2 497 $ par mois, mise en place 1 500 / 2 500 / 3 500 $, aucun mois offert, Nano 249 $/L, configurateur 75 / 100 / bloc 10 $. Tout prix se modifie au Catalogue ; l'annuel est toujours calculé (mensuel × 10) (<code>ce56a07</code>, <code>d545552</code>).</td>
+        </tr>
+        <tr>
+          <td class="name">Factures — une seule suite FAC ; fiches de démonstration archivées</td>
+          <td><span class="tag tag-python">Fonctionnalité</span></td>
+          <td class="role">Décision de Benoit du 11 déc. : une seule suite <b>FAC</b> pour tout Prospect 2.0 (DP-2026-0001 à 0003 gardent leur numéro ; la prochaine est FAC-2026-0004). « Émettre la facture » d'une soumission la DEMANDE au registre du Mac, qui l'émet (<code>gen_facture_p2.py</code>) au passage de l'automate. Fiches démo Sophie Martin, Marc Tremblay, Julie Bergeron archivées sur le volume (<code>archives/fiches-demo-20261211</code>), jamais effacées (<code>6b16cf7</code>, <code>63a2b2f</code>).</td>
+        </tr>
+        <tr>
+          <td class="name">Prospect Suite — accompagnement à l'année</td>
+          <td><span class="tag tag-python">Fonctionnalité</span></td>
+          <td class="role">Choix au mois ou à l'année dans la soumission ; à la signature, l'abonnement et son échéance ; avis au client 30 jours avant, une fois (<code>fdbfc7a</code>, <code>88d6c13</code>).</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
 
 <!-- MISES À JOUR 27-28 OCTOBRE 2026 — COVER A/B VERRE · BON DE COMMANDE COMBINÉ · AIKA MESURES · SM PROSPECTS/SONDAGE/APPELS DE SERVICE · TROUSSEAU -->
 <div class="section">
@@ -1264,7 +1306,7 @@
         <tr>
           <td class="name">tournee_solarium.html</td>
           <td><span class="tag tag-html">HTML</span></td>
-          <td class="role">Tournée Solarium Pro — <span style="font-family:monospace;font-size:.8rem;color:#888">~/Documents/Solarium-Pro-PDFs/</span></td>
+          <td class="role">Tournée de prospects — <b>corrigée le 3 déc. 2026</b> : fond de carte à deux fournisseurs (Esri en fichier local, OpenStreetMap en ligne avec bascule automatique), et ordre du tracé corrigé dans <code>optimizeRoute()</code>. <span style="font-family:monospace;font-size:.8rem;color:#888">~/Documents/Solarium-Pro-PDFs/</span><br>Version en ligne : <span style="font-family:monospace;font-size:.8rem;color:#1B6CA8">https://prospect-suite-production.up.railway.app/tournee</span><br>Original d'avant correction archivé dans <span style="font-family:monospace;font-size:.8rem;color:#888">~/Desktop/Dossiers/Prospect 2,0/Archives/</span> (emporté par la sauvegarde B2).</td>
         </tr>
         <tr>
           <td class="name">tournee/tournee.html</td>
@@ -1274,12 +1316,12 @@
         <tr>
           <td class="name">Tournée Solarium.app</td>
           <td><span class="tag tag-app">App</span></td>
-          <td class="role">Icône bureau → ouvre tournee_solarium.html — <span style="font-family:monospace;font-size:.8rem;color:#888">~/Desktop/</span></td>
+          <td class="role">Icône du Dock → ouvre la version <b>en ligne</b> si elle répond, sinon le fichier local — <span style="font-family:monospace;font-size:.8rem;color:#888">~/Desktop/Dossiers/Prospect 2,0/Prospect 2,0 Apps/</span></td>
         </tr>
         <tr>
           <td class="name">Tournee_Prospect2.app</td>
           <td><span class="tag tag-app">App</span></td>
-          <td class="role">Icône bureau → ouvre tournee_solarium.html — <span style="font-family:monospace;font-size:.8rem;color:#888">~/Desktop/</span></td>
+          <td class="role">Icône du Dock → ouvre la version <b>en ligne</b> si elle répond, sinon le fichier local — <span style="font-family:monospace;font-size:.8rem;color:#888">~/Desktop/Dossiers/Prospect 2,0/Prospect 2,0 Apps/</span></td>
         </tr>
       </tbody>
     </table>
